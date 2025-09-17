@@ -1,0 +1,119 @@
+<input type="date" id="filtroData" />
+<input type="text" id="filtroId" placeholder="Filtrar por ID" />
+<button onclick="filtrarPedidos()">Filtrar</button>
+<div id="listaPedidos"></div>
+
+<script>
+async function carregarPedidos() {
+  const res = await fetch('http://localhost:3000/pedidos');
+  const pedidos = await res.json();
+  exibirPedidos(pedidos);
+}
+
+function exibirPedidos(pedidos) {
+  const container = document.getElementById('listaPedidos');
+  container.innerHTML = '';
+
+  pedidos.forEach(pedido => {
+    if (!pedido.id || !pedido.data || !pedido.status) {
+      console.warn('Pedido incompleto:', pedido);
+      return; // ou exibir com aviso
+    }
+
+    const div = document.createElement('div');
+    div.className = `pedido ${pedido.status}`;
+
+    div.innerHTML = `
+      <h3>Pedido ${pedido.id}</h3>
+      <p><strong>Data:</strong> ${new Date(pedido.data).toLocaleString()}</p>
+      <p><strong>Status:</strong> ${pedido.status}</p>
+      <ul>
+        ${pedido.itens.map(item => `
+          <li>${item.nome} - R$${item.preco} x ${item.qtd}</li>
+        `).join('')}
+      </ul>
+      <button onclick="excluirPedido('${pedido.id}')">Excluir</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function filtrarPedidos() {
+  const dataSelecionada = document.getElementById('filtroData').value;
+  const idSelecionado = document.getElementById('filtroId').value.trim();
+
+  fetch('http://localhost:3000/pedidos')
+    .then(res => res.json())
+    .then(pedidos => {
+      let filtrados = pedidos;
+
+      if (dataSelecionada) {
+        filtrados = filtrados.filter(p => p.data.startsWith(dataSelecionada));
+      }
+
+      if (idSelecionado) {
+        filtrados = filtrados.filter(p => p.id.includes(idSelecionado));
+      }
+
+      exibirPedidos(filtrados);
+    });
+}
+
+function excluirPedido(id) {
+  fetch(`http://localhost:3000/pedidos/${id}`, { method: 'DELETE' })
+    .then(() => carregarPedidos());
+}
+
+carregarPedidos();
+</script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  padding: 20px;
+}
+
+h3 {
+  margin-bottom: 5px;
+}
+
+.pedido {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-left: 5px solid #4CAF50;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.pedido.aprovado {
+  border-left-color: #4CAF50;
+}
+
+.pedido.pendente {
+  border-left-color: #FFC107;
+}
+
+.pedido ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.pedido li {
+  margin-bottom: 5px;
+}
+
+button {
+  background-color: #e53935;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: #c62828;
+}
+</style>

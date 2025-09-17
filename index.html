@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"FogaçaEmporio"</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="baner">
+          <div class="sacola">
+            <a href="#" class="abrir-sacola">
+              <i class="fa fa-shopping-bag"></i>
+              <span id="contador-sacola" class="contador">0</span>
+            </a>
+          </div>
+      
+          <div class="slide">
+            <img src="imagens/banner01.png" alt="baner 1">
+          </div>
+          <div class="mobile-img">
+            <img src="imagens/bannerpequeno2.png" alt="bannerpequeno">
+          </div>
+        </div>
+      
+        <nav id="navbar">
+          <ul>
+            <li><a href="#product">Produtos</a></li>
+            <li><a href="#contact">Contato</a></li>
+            <li><a href="#about">Sobre</a></li>
+          </ul>
+        </nav>
+      </header>
+      
+      <!-- Overlay para blur -->
+        <div class="overlay"></div>
+
+        <div class="sacola-container">
+            <h2>Sacola de Compras</h2>
+        <div id="sacola-itens"></div>
+
+        <div class="totais">
+            <p>Subtotal: R$ <span id="subtotal">0.00</span></p>
+            <p>Total: R$ <span id="total">0.00</span></p>
+        </div>
+
+            <button id="finalizar-compra">Finalizar Compra</button>
+            <button id="voltar-loja">Voltar à Loja</button>
+                <form id="formCliente" style="display: none;" class="form-estilizado">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+
+                    <label for="endereco">Endereço:</label>
+                    <input type="text" id="endereco" required>
+
+                    <label for="formaPagamento">Forma de pagamento:</label>
+                    <select id="formaPagamento" required>
+                        <option value="">Selecione...</option>
+                        <option value="Pix">Pix</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                        <option value="Cartão">Cartão</option>
+  </select>
+
+  <button type="submit">Enviar Pedido</button>
+</form>
+        </div>
+        
+    <main>
+            <div class="texto">
+                <h4>DISTRIBUIDORA FOGAÇA</h4>
+                <h2> Servindo para você os melhores produtos com alta qualidade!</h2>
+            </div>
+            
+            <div class="slider">
+                <img src="imagens/promoções/promo0111.png" alt="promo1">
+                <img src="imagens/promoções/promo022.png" alt="promo2">
+                <img src="imagens/promoções/promo033.png" alt="promo3">
+              
+                <button class="prev">⟨</button>
+                <button class="next">⟩</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Pesquisar...">
+                <button onclick="search()">🔍</button>
+                <button onclick="limparFiltro()">Limpar</button>
+            </div>
+
+        <section id="product">
+
+        <div class="container">
+            
+            
+            <div class="produto">
+                <h2>Alho Moido</h2>
+                <p class="produto-desconto">10% OFF</p>
+                <img src="imagens/produtos/produto01.jpeg" alt="Produto 01">
+                <p class="descricao">Alho Moido Embalagem 500g</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 20,00</span>
+                    <span class="preco-antigo">R$ 22,00</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Alho Moido 500g', 20.00, 'imagens/produtos/produto01.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Alho Frito</h2>
+                <p class="produto-desconto">10% OFF</p>
+                <img src="imagens/produtos/produto1.1.jpeg" alt="Produto 1.1">
+                <p class="descricao">Alho Frito Embalagem 500g</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 33,00</span>
+                    <span class="preco-antigo">R$ 36,30</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Alho Frito', 33.00, 'imagens/produtos/produto1.1.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Alho Laminado</h2>
+                <p class="produto-desconto">10% OFF</p>
+                <img src="imagens/produtos/produto1.2.jpeg" alt="Produto 1.2">
+                <p class="descricao">Alho Frito Laminado Embalagem 500g</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 49,00</span>
+                    <span class="preco-antigo">R$ 53,90</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Alho Frito Laminado', 49.00, 'imagens/produtos/produto1.2.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Alho Descascado</h2>
+                <p class="produto-desconto">10% OFF</p>
+                <img src="imagens/produtos/produto1.3.jpeg" alt="Produto 1.3">
+                <p class="descricao">Alho Descascado Pacote 1 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 30,00</span>
+                    <span class="preco-antigo">R$ 33,00</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Alho Descascado Pacote 1 kg', 30.00, 'imagens/produtos/produto1.3.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Pepino</h2>
+                <p class="produto-desconto">5% OFF</p>
+                <img src="imagens/produtos/produto02.jpeg" alt="Produto 2">
+                <p class="descricao">Pepino Pote de 300g</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 16,00</span>
+                    <span class="preco-antigo">R$ 16,80</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Pepino Pote de 300g', 16.00, 'imagens/produtos/produto02.jpeg')">Adicionar Sacola</button>
+            </div>
+            </div>
+
+            <div class="produto">
+                <h2>Palmito Tolete</h2>
+                <p class="produto-desconto">18% OFF</p>
+                <img src="imagens/produtos/produto03.jpeg" alt="Produto 3">
+                <p class="descricao">Palmito Tolete Vidro de 1,8 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 82,00</span>
+                    <span class="preco-antigo">R$ 96,76</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Palmito Tolete Vidro de 1,8 kg', 82.00, 'imagens/produtos/produto03.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Palmito Picado</h2>
+                <p class="produto-desconto">5% OFF</p>
+                <img src="imagens/produtos/produto3.1.jpeg" alt="Produto 3.1">
+                <p class="descricao">Palmito Picado Vidro de 1,8 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 53,00</span>
+                    <span class="preco-antigo">R$ 55,65</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Palmito Picado Vidro de 1,8 kg', 53.00, 'imagens/produtos/produto3.1.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Palmito Em Rodela</h2>
+                <p class="produto-desconto">5% OFF</p>
+                <img src="imagens/produtos/produto3.2.jpeg" alt="Produto 3.2">
+                <p class="descricao">Palmito Em Rodela Vidro de 1,8 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 60,00</span>
+                    <span class="preco-antigo">R$ 63,00</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Palmito Em Rodela Vidro de 1,8 kg', 60.00, 'imagens/produtos/produto3.2.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Ovos de Codorna</h2>
+                <p class="produto-desconto">2% OFF</p>
+                <img src="imagens/produtos/produto04.jpeg" alt="Produto 4">
+                <p class="descricao">Ovos de Codorna Pacote 900g, Em conserva</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 30,00</span>
+                    <span class="preco-antigo">R$ 30,60</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Ovos De Codorna Pacote 900g', 30.00, 'imagens/produtos/produto04.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Cogumelo Inteiro</h2>
+                <p class="produto-desconto">5% OFF</p>
+                <img src="imagens/produtos/produto05.jpeg" alt="Produto 5">
+                <p class="descricao">Cogumelo Inteiro Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 84,00</span>
+                    <span class="preco-antigo">R$ 88,20</span>
+                </p>              
+                <button class="comprar"onclick="adicionarAoCarrinho ('Cogumelo Inteiro Balde de 2 kg', 84.00, 'imagens/produtos/produto05.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Cogumelo Fatiado</h2>
+                <p class="produto-desconto">5% OFF</p>
+                <img src="imagens/produtos/produto5.1.jpeg" alt="Produto 5.1">
+                <p class="descricao">Cogumelo Fatiado Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 71,00</span>
+                    <span class="preco-antigo">R$ 74,55</span>
+                </p>              
+                <button class="comprar"onclick="adicionarAoCarrinho ('Cogumelo Fatiado Balde de 2 kg', 71.00, 'imagens/produtos/produto5.1.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Cabresa Xavier</h2>
+                <p class="produto-desconto">5% OFF</p>
+                <img src="imagens/produtos/produto06.jpeg" alt="Produto 6">
+                <p class="descricao">Cabresa Extra Xavier Pacote de 3 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 57,00</span>
+                    <span class="preco-antigo">R$ 59,85</span>
+                </p>               
+                <button class="comprar"onclick="adicionarAoCarrinho ('Cabresa Extra Xavier Pacote de 3 kg', 57.00, 'imagens/produtos/produto06.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Azeitona Verde</h2>
+                <p class="produto-desconto">25% OFF</p>
+                <img src="imagens/produtos/produto7.1.jpeg" alt="Produto 7.1">
+                <p class="descricao">Azeitona Verde Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 60,00</span>
+                    <span class="preco-antigo">R$ 75,00</span>
+                </p>             
+                <button class="comprar"onclick="adicionarAoCarrinho ('Azeitona Verde Balde de 2 kg', 60.00, 'imagens/produtos/produto7.1.jpeg')">Adicionar Sacola</button></div>
+            </div>
+            
+            <div class="produto">
+                <h2>Azeitona s/ caroço</h2>
+                <p class="produto-desconto">25% OFF</p>
+                <img src="imagens/produtos/produto07.jpeg" alt="Produto 7">
+                <p class="descricao">Azeitona Verde Sem Caroço Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 72,00</span>
+                    <span class="preco-antigo">R$ 90,00</span>
+                </p>             
+                <button class="comprar"onclick="adicionarAoCarrinho ('Azeitona Verde Sem Caroço Balde de 2 kg', 72.00, 'imagens/produtos/produto07.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Azeitona Fatiada</h2>
+                <p class="produto-desconto">25% OFF</p>
+                <img src="imagens/produtos/produto7.2.jpeg" alt="Produto 7.2">
+                <p class="descricao">Azeitona Verde Fatiada Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 71,00</span>
+                    <span class="preco-antigo">R$ 88,75</span>
+                </p>             
+                <button class="comprar"onclick="adicionarAoCarrinho ('Azeitona Verde Fatiada Balde de 2 kg', 71.00, 'imagens/produtos/produto7.2.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Azeitona Recheada </h2>
+                <p class="produto-desconto">25% OFF</p>
+                <img src="imagens/produtos/produto7.3.jpeg" alt="Produto 7.3">
+                <p class="descricao">Azeitona Verde Recheada Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 86,00</span>
+                    <span class="preco-antigo">R$ 107,50</span>
+                </p>             
+                <button class="comprar"onclick="adicionarAoCarrinho ('Azeitona Verde Recheada Balde de 2 kg', 86.00, 'imagens/produtos/produto7.3.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Paio Xavier</h2>
+                <p class="produto-desconto">2% OFF</p>
+                <img src="imagens/produtos/produto08.jpeg" alt="Produto 8">
+                <p class="descricao">Paio Xavier Pacote de 3 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 62,00</span>
+                    <span class="preco-antigo">R$ 63,24</span>
+                </p>            
+                <button class="comprar"onclick="adicionarAoCarrinho ('Paio Xavier Pacote de 3 kg', 62.00, 'imagens/produtos/produto08.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Tomate Seco</h2>
+                <p class="produto-desconto">7% OFF</p>
+                <img src="imagens/produtos/produto09.jpeg" alt="Produto 9">
+                <p class="descricao">Tomate Seco no Oleo Balde de 1,4 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 60,00</span>
+                    <span class="preco-antigo">R$ 64,20</span>
+                </p>         
+                <button class="comprar"onclick="adicionarAoCarrinho ('Tomate Seco no Oleo Balde de 1,4 kg', 60.00, 'imagens/produtos/produto09.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Pimenta Biquinho</h2>
+                <p class="produto-desconto">14% OFF</p>
+                <img src="imagens/produtos/produto10.jpeg" alt="Produto 10">
+                <p class="descricao">Pimenta Biquinho Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 75,00</span>
+                    <span class="preco-antigo">R$ 85,50</span>
+                </p>               
+                <button class="comprar"onclick="adicionarAoCarrinho ('Pimenta Biquinho Balde de 2 kg', 75.00, 'imagens/produtos/produto10.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Azeitona Preta</h2>
+                <p class="produto-desconto">25% OFF</p>
+                <img src="imagens/produtos/produto11.jpeg" alt="Produto 11">
+                <p class="descricao">Azeitona Preta sem caroço Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 72,00</span>
+                    <span class="preco-antigo">R$ 90,00</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Azeitona Preta sem caroço Balde de 2 kg', 72.00, 'imagens/produtos/produto11.jpeg')">Adicionar Sacola</button></div>
+            </div>
+            
+            <div class="produto">
+                <h2>Azeitona Preta Fatiada</h2>
+                <p class="produto-desconto">25% OFF</p>
+                <img src="imagens/produtos/produto11.2.jpeg" alt="Produto 11.2">
+                <p class="descricao">Azeitona Preta Fatiada Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 85,00</span>
+                    <span class="preco-antigo">R$ 106,25</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Azeitona Preta Fatiada Balde de 2 kg', 85.00, 'imagens/produtos/produto11.2.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Alcaparras</h2>
+                <p class="produto-desconto">5% OFF</p>
+                <img src="imagens/produtos/produto012.jpeg" alt="Produto 12">
+                <p class="descricao">Alcaparras Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 95,00</span>
+                    <span class="preco-antigo">R$ 99,75</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Alcaparras Balde de 2 kg', 95.00, 'imagens/produtos/produto012.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Cebolinha Cristal</h2>
+                <p class="produto-desconto">10% OFF</p>
+                <img src="imagens/produtos/produto013.jpeg" alt="Produto 13">
+                <p class="descricao">Cebolinha Cristal Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 57,00</span>
+                    <span class="preco-antigo">R$ 62,70</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Cebolinha Cristal Balde de 2 kg', 57.00, 'imagens/produtos/produto013.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Salsicha Aperitivo</h2>
+                <p class="produto-desconto">10% OFF</p>
+                <img src="imagens/produtos/produto14.jpeg" alt="Produto 14">
+                <p class="descricao">Salsicha Aperitivo Balde de 400g</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 16,00</span>
+                    <span class="preco-antigo">R$ 17,60</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Salsicha Aperitivo Balde de 400g', 16.00, 'imagens/produtos/produto14.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Salsicha Longuete</h2>
+                <p class="produto-desconto">10% OFF</p>
+                <img src="imagens/produtos/produto14.1.jpeg" alt="Produto 14.1">
+                <p class="descricao">Salsicha Longuete Balde de 2 kg</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 40,00</span>
+                    <span class="preco-antigo">R$ 44,00</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Salsicha Longuete Balde de 2 kg', 40.00, 'imagens/produtos/produto14.1.jpeg')">Adicionar Sacola</button></div>
+            </div>
+
+            <div class="produto">
+                <h2>Beterraba</h2>
+                <p class="produto-desconto">10% OFF</p>
+                <img src="imagens/produtos/produto015.jpeg" alt="Produto 015">
+                <p class="descricao">Beterraba Pote de 300g</p>
+                <div class="rodape">
+                <p class="produto-preco">
+                    <span class="preco-novo">R$ 16,00</span>
+                    <span class="preco-antigo">R$ 17,60</span>
+                </p>
+                <button class="comprar"onclick="adicionarAoCarrinho ('Beterraba Pote de 300g', 16.00, 'imagens/produtos/produto015.jpeg')">Adicionar Sacola</button></div>
+            </div>
+        </div>
+        </section>    
+ 
+        <section id="contact">
+            <div class="contact1">
+                <h2>Contato</h2>
+        <div>
+        <ul class="social-links">
+        <li>
+            <a href="https://wa.me/5519998939024" target="_blank">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp</a
+            >
+          </li>
+          <li>
+            <a href="mailto:leonardoeugenio01@gmail.com">
+              <i class="fa-solid fa-envelope"></i> E-mail</a
+            >
+          </li>
+        <li>
+        <a href="https://www.instagram.com/fogacaalimenticios?igsh=MTFhNTl6cTF0cDEwbw==" target="_blank"
+          ><i class="fa-brands fa-instagram"></i> Instagram</a
+        >
+      </li>
+      <li>
+        <a href="" target="_blank"
+        ><i class="fa fa-phone"></i> 19 99399-5212 </a
+        >
+      </li>
+      
+    </ul>
+
+
+    </section>
+
+
+        <section id="about">     
+            <div class="sobre"> 
+                    <h2>Quem Somos</h2>
+                        <h5>
+                            <p>Empresa fundada pelo empresario Carlos Eduardo Fogaça em 2020.(exemplo) </p>
+                        </h5>
+                    <h2><p>Endereço</p> </h2>
+                        <h5>    
+                            Rua Leonor Cardoso de Faria - 145.
+                            Parque da imprensa - Mogi Mirim - São Paulo.
+                        </h5>
+                    <h2><p>Horario De Funcionamento</p></h2>
+                        <h5>
+                            <p>Segunda a Sexta das 7:30h as 12:00h</p>
+                            CNPJ. 1111111111               
+                        </h5>                     
+            </div>    
+        </section>
+      
+        <script>
+           document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const targetID = this.getAttribute("href").substring(1);
+    const targetElement = document.getElementById(targetID);
+
+    if (targetElement) {
+      const targetPosition = targetElement.offsetTop;
+      const startPosition = window.pageYOffset;
+      const distance = targetPosition - startPosition;
+      const duration = 1200; // tempo em ms (1.2 segundos)
+      let start = null;
+
+      function step(timestamp) {
+        if (!start) start = timestamp;
+        const progress = timestamp - start;
+        const percent = Math.min(progress / duration, 1);
+        window.scrollTo(0, startPosition + distance * percent);
+        if (progress < duration) {
+          window.requestAnimationFrame(step);
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    }
+  });
+});
+        </script>
+    
+    </main>
+    
+<script src="java/script.js"></script>
+
+    <footer>
+        <p>&copy; 2025 Loja Online. Todos os direitos reservados. Leonardo Eugenio.</p>
+    </footer>
+</body>
+</html>
